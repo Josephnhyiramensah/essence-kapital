@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView } from 'framer-motion'
-import { Helmet } from 'react-helmet-async'
+import SEO from '../components/ui/SEO'
 import { MdArrowForward, MdCheckCircle, MdStar } from 'react-icons/md'
 import { useSettings } from '../hooks/useSettings'
 
@@ -49,12 +49,12 @@ const team = [
 ]
 
 const milestones = [
-  { year: '2015', event: 'Essence Kapital founded in Accra, Ghana' },
-  { year: '2017', event: 'Expanded into full aluminum fabrication services' },
-  { year: '2019', event: 'Launched pergola and facade installation division' },
-  { year: '2021', event: 'Added AC installation and maintenance services' },
-  { year: '2023', event: 'Completed 150+ projects across major Ghana cities' },
-  { year: '2025', event: 'Launched digital platform and online shop' },
+  { year: '2021', event: 'Essence Kapital founded in Accra, Ghana' },
+  { year: '2022', event: 'Expanded into full aluminum fabrication services' },
+  { year: '2023', event: 'Began serving corporate clients including PwC Ghana and EY Ghana' },
+  { year: '2024', event: 'Delivered major residential projects including Vivo Place and Diamond in the City Apartments' },
+  { year: '2025', event: 'Surpassed 95+ completed projects across Ghana' },
+  { year: '2026', event: 'Launched digital platform and online shop' },
 ]
 
 export default function About() {
@@ -62,10 +62,11 @@ export default function About() {
 
   return (
     <>
-      <Helmet>
-        <title>About Us — Essence Kapital Engineering & Aluminum Works</title>
-        <meta name="description" content="Learn about Essence Kapital — our story, mission, values and the team behind Ghana's premium engineering and aluminum works company." />
-      </Helmet>
+      <SEO
+        title="About Us"
+        description="Learn about Essence Kapital — our story, mission, values and the team behind Ghana's premium engineering and aluminum works company."
+        path="/about"
+      />
 
       {/* ── PAGE HERO ──────────────────────────────────────────────────── */}
       <section className="relative py-32 bg-dark overflow-hidden">

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Helmet } from 'react-helmet-async'
+import SEO from '../components/ui/SEO'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import {
@@ -65,10 +65,11 @@ export default function Contact() {
 
   return (
     <>
-      <Helmet>
-        <title>Contact Us — Essence Kapital Engineering & Aluminum Works</title>
-        <meta name="description" content="Get in touch with Essence Kapital. Request a free quote, send us a message or chat on WhatsApp." />
-      </Helmet>
+      <SEO
+        title="Contact Us"
+        description="Get in touch with Essence Kapital. Request a free quote, send us a message or chat on WhatsApp."
+        path="/contact"
+      />
 
       {/* ── PAGE HERO ──────────────────────────────────────────────────── */}
       <section className="relative py-32 bg-dark overflow-hidden">

@@ -36,6 +36,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [showProfileMenu, setShowProfileMenu] = useState(false)
+  const [showMobileProfileMenu, setShowMobileProfileMenu] = useState(false)
   const { itemCount } = useCart()
   const { settings } = useSettings()
   const { isAuthenticated, user, logout } = useAuth()
@@ -47,11 +48,15 @@ export default function Navbar() {
   }, [])
 
  const profileMenuRef = useRef(null)
+ const mobileProfileMenuRef = useRef(null)
 
 useEffect(function () {
   function handleClickOutside(e) {
     if (profileMenuRef.current && !profileMenuRef.current.contains(e.target)) {
       setShowProfileMenu(false)
+    }
+    if (mobileProfileMenuRef.current && !mobileProfileMenuRef.current.contains(e.target)) {
+      setShowMobileProfileMenu(false)
     }
   }
   document.addEventListener('mousedown', handleClickOutside)
@@ -229,9 +234,92 @@ useEffect(function () {
               </span>
             )}
           </Link>
-          <Link to="/login" className="p-2">
-            <MdPersonOutline size={22} className="text-gray-600" />
-          </Link>
+
+          {isAuthenticated
+            ? (
+              <div className="relative" ref={mobileProfileMenuRef}>
+                <button
+                  onClick={function () { setShowMobileProfileMenu(function (p) { return !p }) }}
+                  className="p-2"
+                >
+                  <div className="w-7 h-7 bg-primary rounded-lg flex items-center justify-center text-white text-xs font-bold">
+                    {user?.name?.charAt(0).toUpperCase()}
+                  </div>
+                </button>
+
+                <AnimatePresence>
+                  {showMobileProfileMenu && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute right-0 top-full mt-2 w-64 max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden z-50"
+                    >
+                      <div className="p-3 border-b border-gray-100">
+                        <p className="font-bold text-dark text-sm">{user?.name}</p>
+                        <p className="text-xs text-gray-400 truncate">{user?.email}</p>
+                        <span className="text-xs bg-primary-50 text-primary px-2 py-0.5 rounded-full font-semibold capitalize mt-1 inline-block">
+                          {user?.role}
+                        </span>
+                      </div>
+
+                      <div className="p-2">
+                        {(user?.role === 'admin' || user?.role === 'superadmin' || user?.role === 'staff') && (
+                          <Link
+                            to="/admin"
+                            onClick={function () { setShowMobileProfileMenu(false) }}
+                            className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-primary-50 hover:text-primary transition-colors text-sm font-medium text-gray-700"
+                          >
+                            <span>🛠️</span>
+                            Admin Dashboard
+                          </Link>
+                        )}
+
+                        <Link
+                          to="/track-project"
+                          onClick={function () { setShowMobileProfileMenu(false) }}
+                          className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-gray-50 transition-colors text-sm font-medium text-gray-700"
+                        >
+                          <span>📍</span>
+                          Track My Project
+                        </Link>
+
+                        <Link
+                          to="/shop"
+                          onClick={function () { setShowMobileProfileMenu(false) }}
+                          className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-gray-50 transition-colors text-sm font-medium text-gray-700"
+                        >
+                          <span>🛒</span>
+                          My Orders
+                        </Link>
+
+                        <div className="border-t border-gray-100 mt-1 pt-1">
+                          <button
+                            onClick={function () {
+                              logout()
+                              setShowMobileProfileMenu(false)
+                              toast.success('Signed out successfully')
+                            }}
+                            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-red-50 hover:text-red-500 transition-colors text-sm font-medium text-gray-600 text-left"
+                          >
+                            <span>🚪</span>
+                            Sign Out
+                          </button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            )
+            : (
+              <Link to="/login" className="p-2">
+                <MdPersonOutline size={22} className="text-gray-600" />
+              </Link>
+            )
+          }
+
           <button
             onClick={function () { setIsOpen(function (p) { return !p }) }}
             className="p-2 hover:bg-gray-100 rounded-lg"

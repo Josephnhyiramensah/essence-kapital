@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Helmet } from 'react-helmet-async'
+import SEO from '../components/ui/SEO'
 import { useQuery } from '@tanstack/react-query'
 import { MdCalculate, MdArrowForward, MdPhone } from 'react-icons/md'
 import { estimatorAPI } from '../services/api'
@@ -92,10 +92,11 @@ export default function Estimator() {
 
   return (
     <>
-      <Helmet>
-        <title>Cost Estimator — Essence Kapital</title>
-        <meta name="description" content="Get an instant cost estimate for aluminum windows, doors, pergolas and more from Essence Kapital." />
-      </Helmet>
+      <SEO
+        title="Cost Estimator"
+        description="Get an instant cost estimate for aluminum windows, doors, pergolas and more from Essence Kapital."
+        path="/estimator"
+      />
 
       {/* Hero */}
       <section className="relative py-28 bg-dark overflow-hidden">

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Helmet } from 'react-helmet-async'
+import SEO from '../components/ui/SEO'
 import { MdArrowForward, MdWhatsapp, MdEmail } from 'react-icons/md'
 import { useSettings } from '../hooks/useSettings'
 
@@ -22,10 +22,11 @@ export default function Director() {
 
   return (
     <>
-      <Helmet>
-        <title>Our Director — Essence Kapital Engineering & Aluminum Works</title>
-        <meta name="description" content="Meet the director of Essence Kapital — an experienced engineering professional leading premium construction and aluminum works across Ghana." />
-      </Helmet>
+      <SEO
+        title="Our Director"
+        description="Meet the director of Essence Kapital — an experienced engineering professional leading premium construction and aluminum works across Ghana."
+        path="/director"
+      />
 
       {/* ── PAGE HERO ──────────────────────────────────────────────────── */}
       <section className="relative py-32 bg-dark overflow-hidden">
@@ -65,6 +66,10 @@ export default function Director() {
               transition={{ duration: 0.7 }}
             >
               <div className="relative">
+
+
+
+
                 <div className="rounded-3xl overflow-hidden h-[500px] bg-gradient-to-br from-gray-200 to-gray-300">
                   <div className="w-full h-full flex items-center justify-center">
                     <div className="w-32 h-32 bg-primary rounded-full flex items-center justify-center text-white text-5xl font-black">
@@ -74,7 +79,7 @@ export default function Director() {
                 </div>
                 {/* Orange accent card */}
                 <div className="absolute -bottom-6 -right-6 bg-primary text-white p-6 rounded-2xl shadow-xl">
-                  <p className="text-3xl font-black">8+</p>
+                  <p className="text-3xl font-black">5+</p>
                   <p className="text-sm text-white/80">Years Experience</p>
                 </div>
               </div>

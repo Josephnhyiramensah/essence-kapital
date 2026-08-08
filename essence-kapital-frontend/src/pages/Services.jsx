@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
-import { Helmet } from 'react-helmet-async'
+import SEO from '../components/ui/SEO'
 import { MdArrowForward, MdPlayArrow, MdClose, MdVolumeOff, MdVolumeUp } from 'react-icons/md'
 
 const fadeUp = {
@@ -119,10 +119,11 @@ export default function Services() {
 
   return (
     <>
-      <Helmet>
-        <title>Our Services — Essence Kapital Engineering & Aluminum Works</title>
-        <meta name="description" content="Engineering, aluminum fabrication, pergolas, AC installation and more — Essence Kapital, Accra Ghana." />
-      </Helmet>
+      <SEO
+        title="Services"
+        description="Engineering, aluminum fabrication, pergolas, AC installation and more — Essence Kapital, Accra Ghana."
+        path="/services"
+      />
 
       {/* ── HERO ── */}
       <section className="relative h-screen min-h-[600px] flex items-center overflow-hidden">

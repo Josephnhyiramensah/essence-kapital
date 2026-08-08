@@ -1,11 +1,9 @@
-
 import AutoCarousel from '../components/ui/AutoCarousel'
-import { useState
-, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
-import { Helmet } from 'react-helmet-async'
+import SEO from '../components/ui/SEO'
 import {
   MdSearch, MdShoppingCart, MdArrowForward, MdStar,
   MdInventory, MdLocalShipping, MdSell, MdPlayCircle,
@@ -77,71 +75,71 @@ function ProductCard({ product, onAddToCart }) {
       </div>
 
       <Link to={'/shop/' + (product.slug || product._id)}>
-  <div className="relative h-52 overflow-hidden">
-    <AutoCarousel
-      images={product.images || (product.thumbnail ? [product.thumbnail] : [])}
-      videos={product.videos || []}
-      interval={3500}
-      className="w-full h-full"
-      fallbackIcon="📦"
-    />
+        <div className="relative h-52 overflow-hidden">
+          <AutoCarousel
+            images={product.images || (product.thumbnail ? [product.thumbnail] : [])}
+            videos={product.videos || []}
+            interval={3500}
+            className="w-full h-full"
+            fallbackIcon="📦"
+          />
 
-    {/* Top badges */}
-    <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-30 pointer-events-none">
-      {product.is_featured && (
-        <motion.span
-          initial={{ x: -100, opacity: 0 }}
-          whileInView={{ x: 0, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 1, type: 'spring' }}
-          className="bg-yellow-400 text-white text-xs font-black px-2.5 py-1 rounded-full flex items-center gap-1 shadow-lg"
-        >
-          <MdStar size={12} />
-          Featured
-        </motion.span>
-      )}
-      {product.is_new && (
-        <motion.span
-          initial={{ scale: 0 }}
-          whileInView={{ scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 1.1, type: 'spring', stiffness: 300 }}
-          className="bg-green-500 text-white text-xs font-black px-2.5 py-1 rounded-full shadow-lg"
-        >
-          NEW
-        </motion.span>
-      )}
-    </div>
+          {/* Top badges */}
+          <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-30 pointer-events-none">
+            {product.is_featured && (
+              <motion.span
+                initial={{ x: -100, opacity: 0 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 1, type: 'spring' }}
+                className="bg-yellow-400 text-white text-xs font-black px-2.5 py-1 rounded-full flex items-center gap-1 shadow-lg"
+              >
+                <MdStar size={12} />
+                Featured
+              </motion.span>
+            )}
+            {product.is_new && (
+              <motion.span
+                initial={{ scale: 0 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 1.1, type: 'spring', stiffness: 300 }}
+                className="bg-green-500 text-white text-xs font-black px-2.5 py-1 rounded-full shadow-lg"
+              >
+                NEW
+              </motion.span>
+            )}
+          </div>
 
-    {product.stock !== undefined && product.stock <= 5 && product.stock > 0 && (
-      <div className="absolute bottom-12 left-3 z-30 bg-orange-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-pulse pointer-events-none">
-        Only {product.stock} left!
-      </div>
-    )}
+          {product.stock !== undefined && product.stock <= 5 && product.stock > 0 && (
+            <div className="absolute bottom-12 left-3 z-30 bg-orange-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-pulse pointer-events-none">
+              Only {product.stock} left!
+            </div>
+          )}
 
-    {product.stock === 0 && (
-      <div className="absolute inset-0 z-30 bg-black/60 flex items-center justify-center">
-        <span className="bg-red-500 text-white px-4 py-2 rounded-full font-black text-sm">
-          Out of Stock
-        </span>
-      </div>
-    )}
+          {product.stock === 0 && (
+            <div className="absolute inset-0 z-30 bg-black/60 flex items-center justify-center">
+              <span className="bg-red-500 text-white px-4 py-2 rounded-full font-black text-sm">
+                Out of Stock
+              </span>
+            </div>
+          )}
 
-    {/* Hover overlay */}
-    <div className="absolute inset-0 z-20 bg-gradient-to-t from-dark/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-12 pointer-events-none">
-      <motion.span
-        initial={{ y: 20, opacity: 0 }}
-        whileHover={{ y: 0, opacity: 1 }}
-        className="bg-white text-dark px-3 py-1.5 rounded-full font-bold text-xs flex items-center gap-1.5 shadow-xl"
-      >
-        View Details
-        <motion.div animate={{ x: [0, 4, 0] }} transition={{ duration: 1, repeat: Infinity }}>
-          <MdArrowForward size={14} />
-        </motion.div>
-      </motion.span>
-    </div>
-  </div>
-</Link>
+          {/* Hover overlay */}
+          <div className="absolute inset-0 z-20 bg-gradient-to-t from-dark/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-12 pointer-events-none">
+            <motion.span
+              initial={{ y: 20, opacity: 0 }}
+              whileHover={{ y: 0, opacity: 1 }}
+              className="bg-white text-dark px-3 py-1.5 rounded-full font-bold text-xs flex items-center gap-1.5 shadow-xl"
+            >
+              View Details
+              <motion.div animate={{ x: [0, 4, 0] }} transition={{ duration: 1, repeat: Infinity }}>
+                <MdArrowForward size={14} />
+              </motion.div>
+            </motion.span>
+          </div>
+        </div>
+      </Link>
 
       <div className="p-4 relative">
         {product.category?.name && (
@@ -253,10 +251,11 @@ export default function Shop() {
 
   return (
     <>
-      <Helmet>
-        <title>{'Shop — Essence Kapital'}</title>
-        <meta name="description" content="Browse aluminum products, building materials, AC units and more." />
-      </Helmet>
+      <SEO
+        title="Shop"
+        description="Browse aluminum products, building materials, AC units and more from Essence Kapital."
+        path="/shop"
+      />
 
       {/* ═══════════ HERO with OPENING CURTAINS ═══════════ */}
       <section className="relative h-[70vh] min-h-[500px] bg-dark overflow-hidden">
@@ -345,10 +344,6 @@ export default function Shop() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 1, delay: 0.1 }}
           className="absolute top-0 left-0 right-0 h-12 z-50"
-          // style={{
-          //   background: 'linear-gradient(180deg, #1a1a1a 0%, #2d1810 80%, #FF5500 100%)',
-          //   boxShadow: '0 4px 20px rgba(0,0,0,0.5)',
-          // }}
         >
           {/* Scalloped bottom edge */}
           <div className="absolute bottom-0 left-0 right-0 h-3" style={{
@@ -647,7 +642,7 @@ export default function Shop() {
             viewport={{ once: true }}
             className="bg-dark rounded-3xl p-10 text-center relative overflow-hidden"
           >
-            <div className="absolute inset-0 opacity-1">
+            <div className="absolute inset-0 opacity-10">
               <motion.div
                 animate={{ backgroundPosition: ['0% 0%', '100% 100%'] }}
                 transition={{ duration: 20, repeat: Infinity, repeatType: 'reverse' }}
@@ -674,8 +669,8 @@ export default function Shop() {
               </p>
               <Link to="/contact">
                 <motion.button
-                  whileHover={{ scale: 2.05 }}
-                  whileTap={{ scale: 1.95 }}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                   className="btn-primary inline-flex items-center gap-2 shadow-xl shadow-primary/30"
                 >
                   Request a Quote

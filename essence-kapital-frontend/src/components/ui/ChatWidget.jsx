@@ -108,7 +108,7 @@ useEffect(function () {
   }
 
   const phoneNumber = settings.whatsapp || '233243010495'
-  const emailAddr = settings.email || 'Kapitaledge@gmail.com'
+  const emailAddr = settings.email || 'essencekapital39@gmail.com'
   const whatsappLink = 'https://wa.me/' + phoneNumber +
     '?text=' + encodeURIComponent('Hello Essence Kapital, I have a question.')
 

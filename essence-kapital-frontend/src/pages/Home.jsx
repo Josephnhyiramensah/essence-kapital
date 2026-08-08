@@ -11,8 +11,8 @@ import 'swiper/css/pagination'
 import { portfolioAPI, testimonialsAPI, shopAPI, contentAPI } from '../services/api'
 import { useSettings } from '../hooks/useSettings'
 import { formatCurrency } from '../utils/formatters'
-import { Helmet } from 'react-helmet-async'
-
+import SEO from '../components/ui/SEO'
+import TrustSection from '../components/ui/TrustSection'
 // ── Hero slides ───────────────────────────────────────────────────────────────
 const heroSlides = [
   {
@@ -64,9 +64,9 @@ const whyUs = [
 
 // ── Stats ─────────────────────────────────────────────────────────────────────
 const stats = [
-  { value: '200+', label: 'Projects Completed' },
-  { value: '160+', label: 'Happy Clients' },
-  { value: '8+', label: 'Years Experience' },
+  { value: '95+', label: 'Projects Completed' },
+  { value: '100+', label: 'Notable Clients' },
+  { value: '5+', label: 'Years Experience' },
   { value: '100%', label: 'Quality Assured' },
 ]
 
@@ -142,10 +142,11 @@ export default function Home() {
 
   return (
     <>
-      <Helmet>
-        <title>{settings.meta_title || 'Essence Kapital — Engineering & Aluminum Works Ghana'}</title>
-        <meta name="description" content={settings.meta_description || 'Premium engineering and aluminum solutions in Ghana.'} />
-      </Helmet>
+      <SEO
+        title={settings.meta_title ? '' : undefined}
+        description={settings.meta_description || 'Premium engineering and aluminum solutions across Ghana — structural works, aluminum systems, pergolas, AC installation and more.'}
+        path="/"
+      />
 
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <section className="relative h-screen min-h-[600px] overflow-hidden">
@@ -275,6 +276,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+     
+
+      <TrustSection />
 
       {/* ── SERVICES MARQUEE ─────────────────────────────────────────────── */}
       <section className="py-16 bg-white overflow-hidden">
