@@ -68,6 +68,39 @@ export default function UserManager() {
     },
   })
 
+  const activateMutation = useMutation({
+    mutationFn: function (id) { return authAPI.updateUser(id, { is_active: true }) },
+    onSuccess: function () {
+      qc.invalidateQueries({ queryKey: ['users'] })
+      toast.success('User reactivated')
+    },
+    onError: function () { toast.error('Failed to reactivate') },
+  })
+
+  const promoteMutation = useMutation({
+    mutationFn: function (data) { return authAPI.updateUser(data.id, { role: data.role }) },
+    onSuccess: function (_, data) {
+      qc.invalidateQueries({ queryKey: ['users'] })
+      toast.success('Role updated to ' + data.role)
+    },
+    onError: function () { toast.error('Failed to update role') },
+  })
+
+  const [openMenuId, setOpenMenuId] = useState(null)
+  const menuRef = useRef(null)
+
+  useEffect(function () {
+    function handleClickOutside(e) {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setOpenMenuId(null)
+      }
+    }
+    if (openMenuId) {
+      document.addEventListener('mousedown', handleClickOutside)
+      return function () { document.removeEventListener('mousedown', handleClickOutside) }
+    }
+  }, [openMenuId])
+
   const users = data || []
 
   function update(key, value) {
@@ -179,33 +212,103 @@ export default function UserManager() {
                               </span>
                             )
                             : (
-                              <div className="flex gap-2">
-                                {can('users', 'deactivate') && u.is_active && (
-                                  <button
-                                    onClick={function () {
-                                      if (window.confirm('Deactivate ' + u.name + '?')) {
-                                        deactivateMutation.mutate(u._id)
-                                      }
-                                    }}
-                                    className="p-1.5 text-gray-400 hover:text-yellow-600 hover:bg-yellow-50 rounded-lg transition-colors"
-                                    title="Deactivate"
-                                  >
-                                    <MdBlock size={18} />
-                                  </button>
-                                )}
-                                {can('users', 'delete') && (
-                                  <button
-                                    onClick={function () {
-                                      if (window.confirm('Permanently delete ' + u.name + '?')) {
-                                        deleteMutation.mutate(u._id)
-                                      }
-                                    }}
-                                    className="p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
-                                    title="Delete"
-                                  >
-                                    <MdDelete size={18} />
-                                  </button>
-                                )}
+                              <div className="relative inline-block" ref={openMenuId === u._id ? menuRef : null}>
+                                <button
+                                  onClick={function () {
+                                    setOpenMenuId(function (prev) { return prev === u._id ? null : u._id })
+                                  }}
+                                  className="p-1.5 text-gray-400 hover:text-dark hover:bg-gray-100 rounded-lg transition-colors"
+                                  title="Actions"
+                                >
+                                  <MdMoreVert size={18} />
+                                </button>
+
+                                <AnimatePresence>
+                                  {openMenuId === u._id && (
+                                    <motion.div
+                                      initial={{ opacity: 0, y: 6, scale: 0.96 }}
+                                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                                      exit={{ opacity: 0, y: 6, scale: 0.96 }}
+                                      transition={{ duration: 0.12 }}
+                                      className="absolute right-0 top-full mt-1 w-48 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden z-30 py-1"
+                                    >
+                                      {can('users', 'update') && u.role === 'staff' && (
+                                        <button
+                                          onClick={function () {
+                                            setOpenMenuId(null)
+                                            if (window.confirm('Promote ' + u.name + ' to Admin?')) {
+                                              promoteMutation.mutate({ id: u._id, role: 'admin' })
+                                            }
+                                          }}
+                                          className="w-full text-left px-3.5 py-2.5 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary flex items-center gap-2.5 transition-colors"
+                                        >
+                                          <MdCheckCircle size={16} />
+                                          Promote to Admin
+                                        </button>
+                                      )}
+
+                                      {can('users', 'update') && u.role === 'admin' && currentUser?.role === 'superadmin' && (
+                                        <button
+                                          onClick={function () {
+                                            setOpenMenuId(null)
+                                            if (window.confirm('Promote ' + u.name + ' to Superadmin?')) {
+                                              promoteMutation.mutate({ id: u._id, role: 'superadmin' })
+                                            }
+                                          }}
+                                          className="w-full text-left px-3.5 py-2.5 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary flex items-center gap-2.5 transition-colors"
+                                        >
+                                          <MdCheckCircle size={16} />
+                                          Promote to Superadmin
+                                        </button>
+                                      )}
+
+                                      {can('users', 'deactivate') && u.is_active && (
+                                        <button
+                                          onClick={function () {
+                                            setOpenMenuId(null)
+                                            if (window.confirm('Deactivate ' + u.name + '?')) {
+                                              deactivateMutation.mutate(u._id)
+                                            }
+                                          }}
+                                          className="w-full text-left px-3.5 py-2.5 text-sm text-gray-700 hover:bg-yellow-50 hover:text-yellow-700 flex items-center gap-2.5 transition-colors"
+                                        >
+                                          <MdBlock size={16} />
+                                          Deactivate
+                                        </button>
+                                      )}
+
+                                      {can('users', 'deactivate') && !u.is_active && (
+                                        <button
+                                          onClick={function () {
+                                            setOpenMenuId(null)
+                                            activateMutation.mutate(u._id)
+                                          }}
+                                          className="w-full text-left px-3.5 py-2.5 text-sm text-gray-700 hover:bg-green-50 hover:text-green-700 flex items-center gap-2.5 transition-colors"
+                                        >
+                                          <MdCheckCircle size={16} />
+                                          Reactivate
+                                        </button>
+                                      )}
+
+                                      {can('users', 'delete') && (
+                                        <div className="border-t border-gray-100 mt-1 pt-1">
+                                          <button
+                                            onClick={function () {
+                                              setOpenMenuId(null)
+                                              if (window.confirm('Permanently delete ' + u.name + '?')) {
+                                                deleteMutation.mutate(u._id)
+                                              }
+                                            }}
+                                            className="w-full text-left px-3.5 py-2.5 text-sm text-red-500 hover:bg-red-50 flex items-center gap-2.5 transition-colors font-medium"
+                                          >
+                                            <MdDelete size={16} />
+                                            Delete
+                                          </button>
+                                        </div>
+                                      )}
+                                    </motion.div>
+                                  )}
+                                </AnimatePresence>
                               </div>
                             )
                           }

@@ -2,7 +2,7 @@ import { Helmet } from 'react-helmet-async'
 
 const SITE_NAME = 'Essence Kapital'
 const SITE_URL = 'https://essencekapital.com'
-const DEFAULT_IMAGE = 'https://res.cloudinary.com/dgttawbta/image/upload/v1777311128/logo_t0wbno.jpg'
+const DEFAULT_IMAGE = SITE_URL + '/cover_page.png'
 const DEFAULT_DESCRIPTION = 'Premium engineering and aluminum works across Ghana — structural works, aluminum systems, construction supervision, AC installation, pergolas and facades.'
 
 /**
