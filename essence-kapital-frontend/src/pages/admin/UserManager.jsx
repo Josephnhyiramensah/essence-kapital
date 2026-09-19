@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { motion, AnimatePresence } from 'framer-motion'
-import { MdAdd, MdClose, MdBlock, MdDelete } from 'react-icons/md'
+import { MdAdd, MdClose, MdBlock, MdDelete, MdMoreVert, MdCheckCircle } from 'react-icons/md'
 import { authAPI } from '../../services/api'
 import { useAuth } from '../../hooks/useAuth'
 import { formatDateTime } from '../../utils/formatters'
