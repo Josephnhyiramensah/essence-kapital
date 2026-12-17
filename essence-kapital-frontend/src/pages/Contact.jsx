@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { seoPages } from '../seo/pages'
 import SEO from '../components/ui/SEO'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
@@ -65,11 +66,7 @@ export default function Contact() {
 
   return (
     <>
-      <SEO
-        title="Contact Us"
-        description="Get in touch with Essence Kapital. Request a free quote, send us a message or chat on WhatsApp."
-        path="/contact"
-      />
+      <SEO {...seoPages.contact} />
 
       {/* ── PAGE HERO ──────────────────────────────────────────────────── */}
       <section className="relative py-32 bg-dark overflow-hidden">

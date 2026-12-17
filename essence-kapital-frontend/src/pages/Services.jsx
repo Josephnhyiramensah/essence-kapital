@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
+import { seoPages } from '../seo/pages'
 import SEO from '../components/ui/SEO'
 import { MdArrowForward, MdPlayArrow, MdClose, MdVolumeOff, MdVolumeUp } from 'react-icons/md'
 
@@ -119,11 +120,7 @@ export default function Services() {
 
   return (
     <>
-      <SEO
-        title="Services"
-        description="Engineering, aluminum fabrication, pergolas, AC installation and more — Essence Kapital, Accra Ghana."
-        path="/services"
-      />
+      <SEO {...seoPages.services} />
 
       {/* ── HERO ── */}
       <section className="relative h-screen min-h-[600px] flex items-center overflow-hidden">

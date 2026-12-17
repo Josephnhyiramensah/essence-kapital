@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { seoPages } from '../seo/pages'
 import SEO from '../components/ui/SEO'
 import { MdArrowForward, MdWhatsapp, MdEmail } from 'react-icons/md'
 import { useSettings } from '../hooks/useSettings'
@@ -22,11 +23,7 @@ export default function Director() {
 
   return (
     <>
-      <SEO
-        title="Our Director"
-        description="Meet the director of Essence Kapital — an experienced engineering professional leading premium construction and aluminum works across Ghana."
-        path="/director"
-      />
+      <SEO {...seoPages.director} />
 
       {/* ── PAGE HERO ──────────────────────────────────────────────────── */}
       <section className="relative py-32 bg-dark overflow-hidden">

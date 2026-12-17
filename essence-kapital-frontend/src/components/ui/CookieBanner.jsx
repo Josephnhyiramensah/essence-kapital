@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { setConsent } from '../../utils/tracking'
 
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false)
@@ -13,12 +14,12 @@ export default function CookieBanner() {
   }, [])
 
   function accept() {
-    localStorage.setItem('ek_cookie_consent', 'accepted')
+    setConsent('accepted')
     setVisible(false)
   }
 
   function decline() {
-    localStorage.setItem('ek_cookie_consent', 'declined')
+    setConsent('declined')
     setVisible(false)
   }
 
@@ -30,7 +31,9 @@ export default function CookieBanner() {
         <div className="flex-1">
           <p className="font-semibold mb-1">We use cookies</p>
           <p className="text-sm text-gray-300 leading-relaxed">
-            We use cookies to improve your experience.{' '}
+            We use essential cookies to run the site. With your permission we also use
+            analytics and advertising cookies (Google, Meta and TikTok) to measure visits
+            and the results of our adverts.{' '}
             <Link to="/cookie-policy" className="text-primary underline">
               Learn more
             </Link>
@@ -47,7 +50,7 @@ export default function CookieBanner() {
             onClick={accept}
             className="px-5 py-2 text-sm bg-primary text-white rounded-lg hover:bg-primary-600 transition-colors font-semibold"
           >
-            Accept All
+            Accept
           </button>
         </div>
       </div>

@@ -6,7 +6,7 @@ import { MdArrowForward, MdHome } from 'react-icons/md'
 export default function NotFound() {
   return (
     <>
-      <Helmet><title>404 — Page Not Found | Essence Kapital</title></Helmet>
+      <Helmet><title>404 — Page Not Found | Essence Kapital</title><meta name="robots" content="noindex" /></Helmet>
       <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
         <div className="text-center max-w-lg">
           <motion.div

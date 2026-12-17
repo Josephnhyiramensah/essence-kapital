@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
+import { seoPages } from '../seo/pages'
 import SEO from '../components/ui/SEO'
 import {
   MdSearch, MdShoppingCart, MdArrowForward, MdStar,
@@ -251,11 +252,7 @@ export default function Shop() {
 
   return (
     <>
-      <SEO
-        title="Shop"
-        description="Browse aluminum products, building materials, AC units and more from Essence Kapital."
-        path="/shop"
-      />
+      <SEO {...seoPages.shop} />
 
       {/* ═══════════ HERO with OPENING CURTAINS ═══════════ */}
       <section className="relative h-[70vh] min-h-[500px] bg-dark overflow-hidden">

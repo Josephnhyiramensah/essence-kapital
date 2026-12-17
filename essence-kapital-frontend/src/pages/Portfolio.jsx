@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
+import { seoPages } from '../seo/pages'
 import SEO from '../components/ui/SEO'
 import {
   MdSearch, MdClose, MdLocationOn, MdCalendarToday, MdBusinessCenter,
@@ -210,11 +211,7 @@ export default function Portfolio() {
 
   return (
     <>
-      <SEO
-        title="Portfolio"
-        description="Browse our completed engineering and aluminum projects across Ghana."
-        path="/portfolio"
-      />
+      <SEO {...seoPages.portfolio} />
 
       {/* ═══════════ HERO with OPENING CURTAINS ═══════════ */}
       <section className="relative h-[70vh] min-h-[500px] bg-dark overflow-hidden">

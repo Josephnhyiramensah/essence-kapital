@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView } from 'framer-motion'
+import { seoPages } from '../seo/pages'
 import SEO from '../components/ui/SEO'
 import { MdArrowForward, MdCheckCircle, MdStar } from 'react-icons/md'
 import { useSettings } from '../hooks/useSettings'
@@ -62,11 +63,7 @@ export default function About() {
 
   return (
     <>
-      <SEO
-        title="About Us"
-        description="Learn about Essence Kapital — our story, mission, values and the team behind Ghana's premium engineering and aluminum works company."
-        path="/about"
-      />
+      <SEO {...seoPages.about} />
 
       {/* ── PAGE HERO ──────────────────────────────────────────────────── */}
       <section className="relative py-32 bg-dark overflow-hidden">

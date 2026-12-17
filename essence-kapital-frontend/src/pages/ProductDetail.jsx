@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Helmet } from 'react-helmet-async'
+import SEO from '../components/ui/SEO'
+import { summary, shareImage } from '../seo/pages'
 import { useQuery } from '@tanstack/react-query'
 import {
   MdArrowForward, MdShoppingCart, MdStar, MdWhatsapp,
@@ -121,10 +122,12 @@ export default function ProductDetail() {
 
   return (
     <>
-     <Helmet>
-  <title>{(product?.name || 'Product') + ' — Essence Kapital'}</title>
-  <meta name="description" content={product?.description || product?.short_description || ''} />
-</Helmet>
+      <SEO
+        title={product.name}
+        description={summary(product.short_description || product.description)}
+        image={shareImage(product.thumbnail || images[0])}
+        path={'/shop/' + product.slug}
+      />
 
       <div className="min-h-screen pt-24 pb-16 bg-gray-50">
         <div className="container-main">

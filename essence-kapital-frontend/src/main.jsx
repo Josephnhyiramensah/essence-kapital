@@ -20,6 +20,10 @@ const queryClient = new QueryClient({
   },
 })
 
+// The page's HTML carries its own search and preview tags for crawlers that do
+// not run JavaScript. Remove them so the <SEO /> component's tags are the only ones.
+document.querySelectorAll('[data-static-seo]').forEach(function (el) { el.remove() })
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <HelmetProvider>

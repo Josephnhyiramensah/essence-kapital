@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Helmet } from 'react-helmet-async'
+import SEO from '../components/ui/SEO'
+import { seoPages } from '../seo/pages'
 import { Link } from 'react-router-dom'
 import { MdSearch, MdCheckCircle, MdRadioButtonUnchecked, MdLocationOn, MdArrowForward } from 'react-icons/md'
 import { trackerAPI } from '../services/api'
@@ -39,10 +40,7 @@ export default function TrackProject() {
 
   return (
     <>
-      <Helmet>
-        <title>Track Your Project — Essence Kapital</title>
-        <meta name="description" content="Enter your project tracking code to check real-time progress updates from Essence Kapital." />
-      </Helmet>
+      <SEO {...seoPages.trackProject} />
 
       {/* ── HERO ───────────────────────────────────────────────────────── */}
       <section className="relative py-32 bg-dark overflow-hidden">

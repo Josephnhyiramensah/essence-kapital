@@ -16,7 +16,6 @@ const Services         = lazy(function () { return import('./pages/Services') })
 const Director         = lazy(function () { return import('./pages/Director') })
 const Contact          = lazy(function () { return import('./pages/Contact') })
 const Portfolio        = lazy(function () { return import('./pages/Portfolio') })
-const ProjectDetail    = lazy(function () { return import('./pages/ProjectDetail') })
 const Shop             = lazy(function () { return import('./pages/Shop') })
 const ProductDetail    = lazy(function () { return import('./pages/ProductDetail') })
 const Cart             = lazy(function () { return import('./pages/Cart') })
@@ -145,7 +144,7 @@ export default function App() {
             <Route path="/director"            element={<Director />} />
             <Route path="/contact"             element={<Contact />} />
             <Route path="/portfolio"           element={<Portfolio />} />
-            <Route path="/portfolio/:slug"     element={<ProjectDetail />} />
+            <Route path="/portfolio/:slug"     element={<Navigate to="/portfolio" replace />} />
             <Route path="/shop"                element={<Shop />} />
             <Route path="/shop/:slug"          element={<ProductDetail />} />
             <Route path="/cart"                element={<Cart />} />

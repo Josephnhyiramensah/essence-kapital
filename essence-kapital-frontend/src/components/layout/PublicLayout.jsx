@@ -1,5 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import { trackPageView } from '../../utils/tracking'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import AnnouncementBar from '../ui/AnnouncementBar'
@@ -8,9 +9,14 @@ import ChatWidget from '../ui/ChatWidget'
 export default function PublicLayout() {
   const { pathname } = useLocation()
 
-  // Scroll to top on every navigation
+  const firstPage = useRef(true)
+
+  // Scroll to top on every navigation, and count the page view for the pixels
+  // (the first view is counted when they load)
   useEffect(function () {
     window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (firstPage.current) { firstPage.current = false; return }
+    trackPageView()
   }, [pathname])
 
   return (

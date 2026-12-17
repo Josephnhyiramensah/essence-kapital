@@ -1,26 +1,12 @@
-import { createContext, useContext } from 'react'
+import { createContext, useContext, useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { settingsAPI } from '../services/api'
+import { loadTracking, CONSENT_EVENT } from '../utils/tracking'
 
 export const SettingsContext = createContext(null)
 
 export function useSettings() {
   return useContext(SettingsContext)
-}
-
-function injectTracking(settings) {
-  if (settings.ga4_measurement_id && !window._ga4Loaded) {
-    window._ga4Loaded = true
-    const s = document.createElement('script')
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + settings.ga4_measurement_id
-    s.async = true
-    document.head.appendChild(s)
-    window.dataLayer = window.dataLayer || []
-    window.gtag = function () { window.dataLayer.push(arguments) }
-    window.gtag('js', new Date())
-    window.gtag('config', settings.ga4_measurement_id)
-  }
- 
 }
 
 export function SettingsProvider({ children }) {
@@ -33,7 +19,15 @@ export function SettingsProvider({ children }) {
     staleTime: 1000 * 60 * 10,
   })
 
-  if (data) injectTracking(data)
+  // Analytics and pixels load only once the visitor accepts cookies,
+  // either from an earlier visit or when they click Accept.
+  useEffect(function () {
+    if (!data) return
+    loadTracking(data)
+    function onConsent() { loadTracking(data) }
+    window.addEventListener(CONSENT_EVENT, onConsent)
+    return function () { window.removeEventListener(CONSENT_EVENT, onConsent) }
+  }, [data])
 
   const value = {
     settings: data || {},

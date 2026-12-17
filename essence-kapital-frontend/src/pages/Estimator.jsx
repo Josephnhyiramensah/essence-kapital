@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { seoPages } from '../seo/pages'
 import SEO from '../components/ui/SEO'
 import { useQuery } from '@tanstack/react-query'
 import { MdCalculate, MdArrowForward, MdPhone } from 'react-icons/md'
@@ -92,11 +93,7 @@ export default function Estimator() {
 
   return (
     <>
-      <SEO
-        title="Cost Estimator"
-        description="Get an instant cost estimate for aluminum windows, doors, pergolas and more from Essence Kapital."
-        path="/estimator"
-      />
+      <SEO {...seoPages.estimator} />
 
       {/* Hero */}
       <section className="relative py-28 bg-dark overflow-hidden">

@@ -11,6 +11,7 @@ import 'swiper/css/pagination'
 import { portfolioAPI, testimonialsAPI, shopAPI, contentAPI } from '../services/api'
 import { useSettings } from '../hooks/useSettings'
 import { formatCurrency } from '../utils/formatters'
+import { seoPages } from '../seo/pages'
 import SEO from '../components/ui/SEO'
 import TrustSection from '../components/ui/TrustSection'
 // ── Hero slides ───────────────────────────────────────────────────────────────
@@ -142,11 +143,7 @@ export default function Home() {
 
   return (
     <>
-      <SEO
-        title={settings.meta_title ? '' : undefined}
-        description={settings.meta_description || 'Premium engineering and aluminum solutions across Ghana — structural works, aluminum systems, pergolas, AC installation and more.'}
-        path="/"
-      />
+      <SEO {...seoPages.home} description={settings.meta_description || seoPages.home.description} />
 
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <section className="relative h-screen min-h-[600px] overflow-hidden">
@@ -469,7 +466,7 @@ export default function Home() {
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1 }}
                   >
-                    <Link to={'/portfolio/' + project.slug}>
+                    <Link to="/portfolio">
                       <div className="group overflow-hidden rounded-2xl bg-white shadow-sm hover:shadow-xl transition-shadow duration-300">
                         <div className="relative h-56 overflow-hidden">
                           {project.thumbnail

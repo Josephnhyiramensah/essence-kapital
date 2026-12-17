@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Helmet } from 'react-helmet-async'
+import SEO from '../components/ui/SEO'
+import { seoPages } from '../seo/pages'
 import { settingsAPI } from '../services/api'
 import { formatDate } from '../utils/formatters'
 
@@ -16,7 +17,7 @@ export default function PrivacyPolicy() {
 
   return (
     <>
-      <Helmet><title>Privacy Policy — Essence Kapital</title></Helmet>
+      <SEO {...seoPages.privacy} />
       <div className="min-h-screen pt-24 pb-16 bg-gray-50">
         <div className="container-main max-w-3xl">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>

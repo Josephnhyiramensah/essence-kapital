@@ -1,9 +1,7 @@
 import { Helmet } from 'react-helmet-async'
+import { SITE_NAME, SITE_URL, DEFAULT_IMAGE, fullTitle as makeTitle, seoPages } from '../../seo/pages'
 
-const SITE_NAME = 'Essence Kapital'
-const SITE_URL = 'https://essencekapital.com'
-const DEFAULT_IMAGE = SITE_URL + '/cover_page.png'
-const DEFAULT_DESCRIPTION = 'Premium engineering and aluminum works across Ghana — structural works, aluminum systems, construction supervision, AC installation, pergolas and facades.'
+const DEFAULT_DESCRIPTION = seoPages.home.description
 
 /**
  * Reusable SEO component — drop into any page for consistent,
@@ -21,7 +19,7 @@ export default function SEO({
   type = 'website',
   noindex = false,
 }) {
-  const fullTitle = title ? title + ' — ' + SITE_NAME : SITE_NAME + ' — Engineering & Aluminum Works'
+  const fullTitle = makeTitle(title)
   const url = SITE_URL + path
 
   return (
@@ -38,6 +36,8 @@ export default function SEO({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
+      {image === DEFAULT_IMAGE && <meta property="og:image:width" content="1200" />}
+      {image === DEFAULT_IMAGE && <meta property="og:image:height" content="630" />}
       <meta property="og:url" content={url} />
       <meta property="og:locale" content="en_GH" />
 
